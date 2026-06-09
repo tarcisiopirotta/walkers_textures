@@ -16,7 +16,9 @@ let countSliderM, speedSliderM, trajectorySliderM, lifeSliderM;
 let countLabelM, speedLabelM, trajectoryLabelM, lifeLabelM;
 let statsCountM, statsFpsM;
 let trailToggleM;
-let mobileDrawer, mobileDrawerBtn;
+let mobileDrawer, mobileDrawerBtn, mobileDrawerClose;
+let drawerTouchStartY = null;
+let drawerTouchCurrentY = null;
 let paletteBtnM, galleryPatternsBtnM, galleryImagesBtnM;
 let paletteStatusM, paletteClearM, paletteSwatchM;
 let paletteIndicatorM;
@@ -80,7 +82,7 @@ const LIFE_JITTER = 5;
 function computeCanvasSize() {
   // En mobile (≤780px) el panel se oculta, el canvas ocupa todo
   const isMobile = windowWidth <= 780;
-  const offset = isMobile ? 0 : 300;
+  const offset = isMobile ? 0 : 536; // dos paneles + brechas laterales
   const maxH = isMobile ? windowHeight : windowHeight - 32;
   return floor(constrain(windowWidth - offset, 180, maxH));
 }
@@ -175,6 +177,45 @@ function setup() {
   mobileDrawerBtn.mouseClicked(() => {
     mobileDrawer.toggleClass('open');
   });
+
+  mobileDrawerClose = select('#mobile-drawer-close');
+  if (mobileDrawerClose) {
+    mobileDrawerClose.mouseClicked(() => {
+      mobileDrawer.removeClass('open');
+    });
+  }
+
+  function closeMobileDrawer() {
+    if (mobileDrawer) mobileDrawer.removeClass('open');
+  }
+
+  function onDrawerTouchStart(event) {
+    if (!event.touches || event.touches.length !== 1) return;
+    drawerTouchStartY = event.touches[0].clientY;
+    drawerTouchCurrentY = drawerTouchStartY;
+  }
+
+  function onDrawerTouchMove(event) {
+    if (drawerTouchStartY === null || !event.touches || event.touches.length !== 1) return;
+    drawerTouchCurrentY = event.touches[0].clientY;
+  }
+
+  function onDrawerTouchEnd() {
+    if (drawerTouchStartY === null) return;
+    const deltaY = drawerTouchCurrentY - drawerTouchStartY;
+    if (deltaY > 60 && mobileDrawer.elt.scrollTop === 0) {
+      closeMobileDrawer();
+    }
+    drawerTouchStartY = null;
+    drawerTouchCurrentY = null;
+  }
+
+  if (mobileDrawer) {
+    const drawerEl = mobileDrawer.elt;
+    drawerEl.addEventListener('touchstart', onDrawerTouchStart, { passive: true });
+    drawerEl.addEventListener('touchmove', onDrawerTouchMove, { passive: true });
+    drawerEl.addEventListener('touchend', onDrawerTouchEnd);
+  }
 
   // ── Palette ──
   paletteInput  = select('#palette-input');

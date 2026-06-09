@@ -656,6 +656,58 @@
       background: var(--text-muted);
       margin: 0 auto 14px;
       opacity: 0.3;
+      cursor: pointer;
+    }
+    .mobile-drawer-close {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+    .mobile-drawer-close:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--border-accent);
+    }
+    .mobile-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mobile-top-actions .action-btn,
+    .mobile-top-actions .theme-btn,
+    .mobile-top-actions .mobile-drawer-close {
+      min-height: 36px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition);
+      flex: none;
+    }
+    .mobile-top-actions .action-btn {
+      padding: 0 12px;
+      min-width: 72px;
+    }
+    .mobile-top-actions .theme-btn,
+    .mobile-top-actions .mobile-drawer-close {
+      width: 36px;
+      padding: 0;
+    }
+    .mobile-top-actions button:hover {
+      background: var(--accent-soft);
+      border-color: var(--border-accent);
+      color: var(--accent);
     }
     .mobile-drawer .card {
       background: transparent;
@@ -885,18 +937,19 @@
     <div class="mobile-drawer-handle"></div>
 
     <!-- Top bar (mobile) -->
-    <div class="top-bar" style="margin-bottom:12px;">
+    <div class="top-bar mobile-top-bar" style="margin-bottom:12px;">
       <div class="top-bar-stats">
         <span class="stat-chip">partículas <span id="stats-count-mobile">0</span></span>
         <span class="stat-chip">fps <span id="stats-fps-mobile">60</span></span>
       </div>
-      <div style="display:flex;gap:6px;">
-        <button id="login-btn-mobile" class="action-btn" type="button" style="flex:none;padding:3px 8px;font-size:9px;min-height:28px;">ingresar</button>
+      <div class="mobile-top-actions">
+        <button id="login-btn-mobile" class="action-btn" type="button">ingresar</button>
         <button id="theme-btn-mobile" class="theme-btn" type="button" title="Cambiar tema">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
         </button>
+        <button id="mobile-drawer-close" class="mobile-drawer-close" type="button" aria-label="Cerrar controles">×</button>
       </div>
     </div>
 
